@@ -96,3 +96,23 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:10px 0;font-s
   .fabs{bottom:24px!important}
 }
 @media(prefers-reduced-motion:reduce){.sheet,.fabs{transition:none}}
+
+/* navigation mode */
+body.navigating .top,body.navigating .fabs,body.navigating .sheet,body.navigating .leaflet-control-zoom{display:none!important}
+#nav[hidden]{display:none}
+.nbanner{position:fixed;z-index:1500;top:calc(10px + var(--safeT));left:10px;right:10px;max-width:520px;background:#0b6b3a;color:#fff;border-radius:16px;box-shadow:var(--sh);display:flex;gap:14px;align-items:center;padding:14px 16px}
+.nic{font-size:44px;line-height:1;width:52px;text-align:center;flex:none;font-weight:700}
+.ndist{font-size:28px;font-weight:750;line-height:1.05}
+.ninst{font-size:18px;font-weight:600;line-height:1.25;margin-top:2px}
+.nthen{font-size:14px;opacity:.85;margin-top:4px}.nthen:empty{display:none}
+.nstop{position:fixed;z-index:1500;top:calc(130px + var(--safeT));left:10px;max-width:520px;right:10px;background:var(--bg);border-radius:12px;box-shadow:var(--sh);padding:8px 12px;font-size:14px}
+.nstop[hidden]{display:none}
+.nbar{position:fixed;z-index:1500;left:0;right:0;bottom:0;background:var(--bg);box-shadow:0 -2px 12px rgba(0,0,0,.2);border-radius:18px 18px 0 0;display:flex;align-items:center;gap:10px;padding:14px 16px calc(14px + var(--safeB))}
+.neta{flex:1;display:flex;flex-direction:column}.neta b{font-size:24px;color:var(--free);line-height:1.1}.neta span{color:var(--mut);font-size:14px}
+.nbtn{border:0;border-radius:24px;min-width:52px;height:48px;background:var(--bg2);font-size:20px;padding:0 14px}
+.nend{background:#d93025;color:#fff;font-size:16px;font-weight:700;padding:0 22px}
+.nrecenter{position:fixed;z-index:1500;right:14px;bottom:calc(100px + var(--safeB));border:0;border-radius:22px;height:44px;padding:0 16px;background:var(--bg);box-shadow:var(--sh);font-weight:600}
+.nrecenter[hidden]{display:none}
+.car{width:40px;height:40px;display:grid;place-items:center;transition:transform .4s}
+.car svg{width:34px;height:34px;fill:#0b5cff;stroke:#fff;stroke-width:2;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+@media(min-width:760px){.nbar{left:16px;right:auto;width:520px;bottom:16px;border-radius:16px}}

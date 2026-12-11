@@ -4,7 +4,8 @@ A Waze-style map of EV charging stations in the Philippines. It works on phones,
 
 - 765 public charging stations, tagged **Free**, **Paid** or **Price unconfirmed**, with the rate per kWh where one is listed
 - Filters for Free/Paid, DC fast charging and connector type (Type 2, CCS2, GB/T, CHAdeMO), plus ★ pinned stations
-- A route planner with charging stops: it suggests chargers within 3 km of your road and opens the whole trip in Google Maps, or the next stop in Waze
+- A route planner with charging stops: it suggests chargers within 3 km of your road
+- Turn-by-turn navigation inside the app: the map follows your GPS position, a next-turn banner shows the distance, voice prompts read each turn, the screen stays awake, and the app reroutes when you leave the route. Charging stops are waypoints, and **Preview drive** simulates the trip
 
 ## Data sources
 
@@ -19,7 +20,7 @@ Prices change often, so check the operator's app before you go.
 ## Services used
 
 - Map tiles: © OpenStreetMap contributors (openstreetmap.org standard tiles, fine for light use; move to a tile provider such as MapTiler or Stadia before heavy traffic)
-- Road routing: the OSRM demo server (fine for light use; switch to a hosted routing service before heavy traffic)
+- Road routing and turn instructions: the OSRM public demo server (free, fine for testing and light use; switch to a hosted routing service such as a self-hosted OSRM, GraphHopper or Mapbox before many people use it)
 - Place search: Nominatim (OpenStreetMap)
 - Map library: Leaflet 1.9.4
 - Philippines outline: Natural Earth

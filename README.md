@@ -18,7 +18,7 @@ Prices change often, so check the operator's app before you go.
 
 ## Services used
 
-- Map tiles: © OpenStreetMap contributors, © CARTO (free basemap)
+- Map tiles: © OpenStreetMap contributors (openstreetmap.org standard tiles, fine for light use; move to a tile provider such as MapTiler or Stadia before heavy traffic)
 - Road routing: the OSRM demo server (fine for light use; switch to a hosted routing service before heavy traffic)
 - Place search: Nominatim (OpenStreetMap)
 - Map library: Leaflet 1.9.4

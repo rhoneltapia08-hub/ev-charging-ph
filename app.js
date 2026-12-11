@@ -18,7 +18,7 @@ map.attributionControl.setPrefix(false);
 L.control.zoom({position:'topright'}).addTo(map);
 const pane=map.createPane('outline');pane.style.zIndex=150;
 fetch('ph.json').then(r=>r.json()).then(g=>L.geoJSON(g,{pane:'outline',interactive:false,style:{color:'#c9bf9f',weight:1,fillColor:'#f2efe6',fillOpacity:1}}).addTo(map)).catch(()=>{});
-L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
 routeLayer.addTo(map);
 
 /* ---------- geometry ---------- */

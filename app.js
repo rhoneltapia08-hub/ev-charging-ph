@@ -130,7 +130,12 @@ function suggestions(){
   const line=routeGeo||pts();if(line.length<2)return[];
   const out=[];S.forEach((s,i)=>{if(route.stops.includes(i)||!match(s,i))return;const a=alongLine(line,[s.y,s.x]);if(a.d<3000)out.push({i,s:a.s,d:a.d})});
   out.sort((a,b)=>a.s-b.s);
-  if(out.length<=10)return out;const step=out.length/10;return Array.from({length:10},(_,k)=>out[Math.floor(k*step)]);
+  if(out.length<=10)return out;
+  // spread picks along the trip: split it into 10 equal stretches, best charger in each (DC fast first, then nearest the road)
+  const total=out[out.length-1].s||1,pick=[];
+  for(let k=0;k<10;k++){const seg=out.filter(x=>x.s>=total*k/10&&x.s<=total*(k+1)/10);if(!seg.length)continue;
+    seg.sort((a,b)=>(S[b.i].dc-S[a.i].dc)||(a.d-b.d));pick.push(seg[0])}
+  return pick;
 }
 function sortStops(){const line=routeGeo||pts();if(line.length<2)return;route.stops.sort((a,b)=>alongLine(line,[S[a].y,S[a].x]).s-alongLine(line,[S[b].y,S[b].x]).s)}
 

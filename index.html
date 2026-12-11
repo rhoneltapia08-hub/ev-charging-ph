@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Charge PH</title>
+<meta name="claude:search" content="A Waze-style mobile map app for finding electric vehicle charging stations in the Philippines. Search a place or station, filter Free or Paid and DC fast chargers, pin favourites, and plan a driving route with charging stops that opens in Google Maps or Waze. Full-screen map with a floating search bar and a bottom sheet of station cards, like Google Maps or PlugShare.">
+<meta name="theme-color" content="#0b5cff">
+<meta name="description" content="Find EV charging stations across the Philippines, see Free or Paid and the price per kWh, pin stations and plan routes with charging stops.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" aria-label="Map"></div>
+
+<div class="top">
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 1 0 4.2 12.6l5.1 5.1 1.4-1.4-5.1-5.1A7 7 0 0 0 10 3zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/></svg>
+    <input id="q" type="search" placeholder="Search a city, mall or charger" autocomplete="off" aria-label="Search">
+    <button id="qx" class="ib" aria-label="Clear search" hidden>✕</button>
+  </div>
+  <div id="results" class="results" hidden></div>
+  <div class="chips" id="chips">
+    <button class="chip" data-f="free"><i class="dot free"></i>Free</button>
+    <button class="chip" data-f="paid"><i class="dot paid"></i>Paid</button>
+    <button class="chip" data-f="dc">⚡ DC fast</button>
+    <button class="chip" data-f="pinned">★ Pinned</button>
+    <button class="chip" data-c="Type 2">Type 2</button>
+    <button class="chip" data-c="CCS Combo 2">CCS2</button>
+    <button class="chip" data-c="GB/T AC">GB/T AC</button>
+    <button class="chip" data-c="GB/T DC">GB/T DC</button>
+    <button class="chip" data-c="CHAdeMO">CHAdeMO</button>
+  </div>
+</div>
+
+<div class="fabs">
+  <button id="locate" class="fab" aria-label="Show my location"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9 3h-2.1A7 7 0 0 0 13 5.1V3h-2v2.1A7 7 0 0 0 5.1 11H3v2h2.1a7 7 0 0 0 5.9 5.9V21h2v-2.1a7 7 0 0 0 5.9-5.9H21v-2zm-9 6a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/></svg></button>
+  <button id="routeBtn" class="fab blue" aria-label="Plan a route"><svg viewBox="0 0 24 24"><path d="M21.7 11.3l-9-9a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg></button>
+</div>
+
+<section id="sheet" class="sheet" data-s="peek" aria-label="Stations">
+  <div class="grab" id="grab"><span></span></div>
+  <div id="sheetBody" class="body"></div>
+</section>
+
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

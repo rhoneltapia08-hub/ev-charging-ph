@@ -1,0 +1,27 @@
+# Charge PH
+
+A Waze-style map of EV charging stations in the Philippines. It works on phones, and you can install it to your home screen as an app (PWA).
+
+- 765 public charging stations, tagged **Free**, **Paid** or **Price unconfirmed**, with the rate per kWh where one is listed
+- Filters for Free/Paid, DC fast charging and connector type (Type 2, CCS2, GB/T, CHAdeMO), plus ★ pinned stations
+- A route planner with charging stops: it suggests chargers within 3 km of your road and opens the whole trip in Google Maps, or the next stop in Waze
+
+## Data sources
+
+Station data comes from the DOE EVCS Locator (June 2026 listing), Open Charge Map, the Voltai locator and community listings, as compiled by Expressway.ph. Each station links to its own source. On top of that, a few operator announcements are applied:
+
+- SM Supermalls: free for up to 3 hours
+- ACMobility: new rates from Oct 16, 2026
+- V-Green: free for VinFast owners until Mar 31, 2029
+
+Prices change often, so check the operator's app before you go.
+
+## Services used
+
+- Map tiles: © OpenStreetMap contributors, © CARTO (free basemap)
+- Road routing: the OSRM demo server (fine for light use; switch to a hosted routing service before heavy traffic)
+- Place search: Nominatim (OpenStreetMap)
+- Map library: Leaflet 1.9.4
+- Philippines outline: Natural Earth
+
+`tools/build.py` rebuilds `stations.json` from the raw data export.

@@ -196,7 +196,7 @@ $('#q').addEventListener('input',e=>{const q=e.target.value.trim();$('#qx').hidd
 $('#q').addEventListener('focus',()=>showResults($('#q').value.trim()));
 $('#qx').addEventListener('click',()=>{$('#q').value='';$('#qx').hidden=true;endPick();showResults('')});
 function endSearch(){$('#q').value='';$('#qx').hidden=true;$('#results').hidden=true;$('#q').blur()}
-function endPick(){pickFor=null;$('#q').placeholder='Search a city, mall or charger'}
+function endPick(){pickFor=null;$('#q').placeholder='EV ARCA Charge: search a city or charger'}
 function choosePoint(p){route[pickFor]=p;endPick();endSearch();show({v:'route'},'half');calcRoute(true)}
 
 /* ---------- actions ---------- */

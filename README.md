@@ -1,4 +1,4 @@
-# Charge PH
+# EV ARCA Charge
 
 A Waze-style map of EV charging stations in the Philippines. It works on phones, and you can install it to your home screen as an app (PWA).
 

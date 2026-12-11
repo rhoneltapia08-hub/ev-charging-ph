@@ -9,12 +9,12 @@
 <meta name="claude:search" content="EV ARCA Charge, a Waze-style mobile map app for finding electric vehicle charging stations in the Philippines. Search a place or station, filter Free or Paid and DC fast chargers, pin favourites, and plan a driving route with charging stops and follow turn-by-turn voice navigation inside the app. Full-screen map with a floating search bar and a bottom sheet of station cards, like Google Maps or PlugShare.">
 <meta name="theme-color" content="#0b5cff">
 <meta name="description" content="Find EV charging stations across the Philippines, see Free or Paid and the price per kWh, pin stations and plan routes with charging stops.">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="leaflet.css">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <div id="map" aria-label="Map"></div>
@@ -27,6 +27,7 @@
   </div>
   <div id="results" class="results" hidden></div>
   <div class="chips" id="chips">
+    <button class="chip install" id="installBtn" hidden>⬇ Install app</button>
     <button class="chip" data-f="free"><i class="dot free"></i>Free</button>
     <button class="chip" data-f="paid"><i class="dot paid"></i>Paid</button>
     <button class="chip" data-f="dc">⚡ DC fast</button>
@@ -51,6 +52,6 @@
 
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="leaflet.js"></script>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

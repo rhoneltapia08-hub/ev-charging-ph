@@ -9,6 +9,9 @@ services:
       - path: /sw.js
         name: Cache-Control
         value: no-cache
+      - path: /manifest.json
+        name: Content-Type
+        value: application/manifest+json
       - path: /stations.json
         name: Cache-Control
         value: no-cache

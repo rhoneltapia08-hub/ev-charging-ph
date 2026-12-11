@@ -2,6 +2,7 @@
   "name": "EV ARCA Charge: EV charging map PH",
   "short_name": "EV ARCA Charge",
   "description": "Find EV charging stations in the Philippines, see Free or Paid and the price per kWh, pin stations and plan routes with charging stops.",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -361,6 +361,22 @@ function endNav(){
   show({v:'route'},'half');calcRoute(true);
 }
 
+/* ---------- install as an app ---------- */
+let installEvt=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const ib=$('#installBtn');
+if(!standalone()&&isIOS)ib.hidden=false;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(!standalone())ib.hidden=false});
+window.addEventListener('appinstalled',()=>{ib.hidden=true;installEvt=null;toast('EV ARCA Charge is installed. Open it from your home screen.')});
+ib.addEventListener('click',async()=>{
+  if(installEvt){installEvt.prompt();const c=await installEvt.userChoice.catch(()=>null);if(c&&c.outcome==='accepted')ib.hidden=true;installEvt=null;return}
+  $('#sheetBody').innerHTML=`<div class="row between"><h2>Install EV ARCA Charge</h2><button class="back" data-act="back" aria-label="Close">✕</button></div>
+  ${isIOS?`<ol style="padding-left:20px;line-height:1.9"><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button <span aria-hidden="true">⬆︎</span> at the bottom.</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>`
+  :`<ol style="padding-left:20px;line-height:1.9"><li>Open this page in <b>Chrome</b>.</li><li>Tap the <b>⋮</b> menu at the top right.</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li></ol>`}
+  <p class="mut">The app then opens full screen from its own icon, like any other app.</p>`;setSheet('half');
+});
+
 /* ---------- load ---------- */
 document.querySelectorAll('.chip').forEach(c=>{if(F.has(c.dataset.f)||C.has(c.dataset.c))c.classList.add('on')});
 fetch('stations.json').then(r=>r.json()).then(data=>{

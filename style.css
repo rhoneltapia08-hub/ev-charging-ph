@@ -28,6 +28,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .chips{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:0;background:var(--bg);box-shadow:0 1px 4px rgba(0,0,0,.2);border-radius:18px;height:36px;padding:0 14px;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip.install{background:var(--blue);color:#fff}
+.chip[hidden]{display:none}
 .chip.on{background:#dbe7ff;color:#0a3fb0;box-shadow:inset 0 0 0 1.5px var(--blue)}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
 .dot.free{background:var(--free)}.dot.paid{background:var(--paid)}.dot.unconfirmed{background:var(--unk)}

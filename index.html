@@ -13,8 +13,8 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="leaflet.css">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="maplibre-gl.css">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <div id="map" aria-label="Map"></div>
@@ -45,13 +45,35 @@
   <button id="routeBtn" class="fab blue" aria-label="Plan a route"><svg viewBox="0 0 24 24"><path d="M21.7 11.3l-9-9a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg></button>
 </div>
 
+<button id="compass" class="compass" aria-label="Map direction: tap to choose North, East, South or West" title="Rotate map">
+  <svg id="needle" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l4 10h-8z" fill="#d93025"/><path d="M12 22l-4-10h8z" fill="#9aa0a6"/></svg>
+  <b id="cdir">N</b>
+</button>
+<div id="cmenu" class="cmenu" hidden role="menu" aria-label="Point the map">
+  <div class="cmt">Point the map</div>
+  <div class="cgrid">
+    <span></span><button data-b="0" role="menuitem">N<small>North</small></button><span></span>
+    <button data-b="270" role="menuitem">W<small>West</small></button><span class="cmid">🧭</span><button data-b="90" role="menuitem">E<small>East</small></button>
+    <span></span><button data-b="180" role="menuitem">S<small>South</small></button><span></span>
+  </div>
+  <button id="cHead" data-b="head" class="chead" hidden>🚗 Heading up (turns with your car)</button>
+  <div class="cmt mut">Tip: twist with two fingers to rotate freely</div>
+</div>
+
+<div id="nav" hidden>
+  <div class="nbanner"><div class="nic" id="nIc">↑</div><div><div class="ndist" id="nDist"></div><div class="ninst" id="nInst"></div><div class="nthen" id="nThen"></div></div></div>
+  <div class="nstop" id="nStop" hidden></div>
+  <button class="nrecenter" id="nRecenter" hidden>◎ Re-centre</button>
+  <div class="nbar"><div class="neta"><b id="nEta"></b><span id="nRem"></span></div><button class="nbtn" id="nMute" aria-label="Voice guidance">🔊</button><button class="nbtn nend" id="nEnd">End</button></div>
+</div>
+
 <section id="sheet" class="sheet" data-s="peek" aria-label="Stations">
   <div class="grab" id="grab"><span></span></div>
   <div id="sheetBody" class="body"></div>
 </section>
 
 <div id="toast" class="toast" role="status" hidden></div>
-<script src="leaflet.js"></script>
-<script src="app.js?v=7"></script>
+<script src="maplibre-gl.js"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

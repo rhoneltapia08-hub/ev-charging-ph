@@ -298,7 +298,7 @@ async function startNav(sim){
     N.sim=sim;N.left=route.stops.slice();N.dest=route.d;
     toast(sim?'Preview drive: simulated on the route':'Getting directions…');
     try{N.r=await fetchRoute(navPoints(from),true)}catch(e){toast('Navigation needs an internet connection to the routing service. Try again in a moment.');return}
-    N.on=true;N.s=0;N.off=0;N.spoken=new Set();N.follow=true;N.done=null;N.lastFix=Date.now();
+    N.on=true;N.passed=0;N.s=0;N.off=0;N.spoken=new Set();N.follow=true;N.done=null;N.lastFix=Date.now();
     document.body.classList.add('navigating');navEl.hidden=false;$('#nRecenter').hidden=true;
     routeLayer.eachLayer(l=>{if(l instanceof L.Polyline)routeLayer.removeLayer(l)});
     drawNavLine();
@@ -326,15 +326,15 @@ function onFix(p,heading){
   const a=alongLine(N.r.geo,p);
   if(a.d>60&&!N.sim){if(++N.off>=3&&!N.rerouting)reroute(p);}else{N.off=0;N.s=Math.max(N.s-30,a.s)}
   // charging stop reached
-  if(N.left.length&&dist(p,[S[N.left[0]].y,S[N.left[0]].x])<70){const i=N.left.shift();say(`You've reached your charging stop, ${S[i].n}. Navigation continues when you drive on.`);toast('Charging stop reached: '+S[i].n)}
+  if(N.left.length&&dist(p,[S[N.left[0]].y,S[N.left[0]].x])<70){const i=N.left.shift();N.passed++;say(`You've reached your charging stop, ${S[i].n}. Navigation continues when you drive on.`);toast('Charging stop reached: '+S[i].n)}
   if(dist(p,[N.dest.lat,N.dest.lon])<40||N.s>N.r.m-25){arrive();return}
   update(p,a);
 }
 function update(p,a){
-  const s=N.s,st=N.r.steps;let k=st.findIndex(x=>x.cum>s+5&&x.type!=='depart');if(k<0)k=st.length-1;
+  const s=N.s,st=N.r.steps;const passedArrive=x=>x.type==='arrive'&&N.r.legEnds.findIndex(e=>Math.abs(e-x.cum)<2)<N.passed;let k=st.findIndex(x=>x.cum>s+5&&x.type!=='depart'&&!passedArrive(x));if(k<0)k=st.length-1;
   const nx=st[k],d=Math.max(0,nx.cum-s);
   $('#nIc').textContent=nx.ic;$('#nDist').textContent=fmtD(d);$('#nInst').textContent=nx.t;
-  const after=st[k+1];$('#nThen').textContent=after&&after.cum-nx.cum<150?'Then '+after.ic+' '+after.t:'';
+  const after=st.slice(k+1).find(x=>!passedArrive(x));$('#nThen').textContent=after&&after.cum-nx.cum<150?'Then '+after.ic+' '+after.t:'';
   const rem=Math.max(0,N.r.m-s),t=N.r.t*rem/N.r.m;
   $('#nEta').textContent=clock(new Date(Date.now()+t*1000));$('#nRem').textContent=`${hm(t)} · ${fmtD(rem)}`;
   const ns=N.left[0];const sEl=$('#nStop');if(ns!=null){sEl.hidden=false;sEl.innerHTML=`<i class="dot ${S[ns].t}"></i> Next charge: <b>${esc(S[ns].n)}</b> · ${fmtD(Math.max(0,alongLine(N.r.geo,[S[ns].y,S[ns].x]).s-s))}`}else sEl.hidden=true;
@@ -344,7 +344,7 @@ function update(p,a){
 }
 async function reroute(p){
   N.rerouting=true;toast('Rerouting…');say('Rerouting');
-  try{N.r=await fetchRoute(navPoints(p),true);N.s=0;N.off=0;N.spoken=new Set();drawNavLine();update(p,null)}catch(e){toast("Couldn't reroute. Check your connection.")}
+  try{N.r=await fetchRoute(navPoints(p),true);N.passed=0;N.s=0;N.off=0;N.spoken=new Set();drawNavLine();update(p,null)}catch(e){toast("Couldn't reroute. Check your connection.")}
   N.rerouting=false;
 }
 function arrive(){

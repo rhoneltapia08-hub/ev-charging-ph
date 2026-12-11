@@ -79,6 +79,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:10px 0;font-s
 .stops::before{content:"";position:absolute;left:12px;top:20px;bottom:20px;border-left:2px dotted var(--mut)}
 .stop .ctl{display:flex;gap:2px}
 .stop .ctl button{border:0;background:transparent;width:34px;height:34px;border-radius:50%;color:var(--mut);font-size:15px}
+.stop .ctl button.lnk{width:auto;height:auto;border-radius:8px;color:var(--blue);font-weight:600;padding:6px 8px;white-space:nowrap}
 .pick{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;width:100%;text-align:left;background:transparent;color:var(--mut);min-height:44px}
 .sum{display:flex;gap:18px;align-items:baseline;margin:6px 0}
 .sum b{font-size:24px;color:var(--free)}
@@ -137,3 +138,5 @@ body.navigating .cmenu{top:calc(204px + var(--safeT))}
 .lnk{border:0;background:none;color:var(--blue);font-weight:600;padding:4px 6px;font-size:14px}
 .btn.big{width:100%;height:52px;font-size:17px}
 @media(min-width:760px){.compass{top:16px}.cmenu{top:72px}body.navigating .compass{top:calc(150px + var(--safeT))}}
+
+body:has(#results:not([hidden])) .compass,body:has(#results:not([hidden])) .cmenu{display:none}

@@ -11,7 +11,7 @@ let S=[],cities=[],me=null,meMarker=null,view={v:'list'},pickFor=null,placeMarke
 const F=new Set(store.get('f',[])),C=new Set(store.get('c',[]));
 const pins=new Set(store.get('pins',[]));
 let route=store.get('route2',{o:null,d:null,stops:[]}); // o null = start from your current location
-let routeGeo=null,routeInfo=null,routeSeq=0;
+let routeGeo=null,routeInfo=null,routeSeq=0,geoFail=false;
 
 /* ---------- geometry ([lat, lon] everywhere inside the app) ---------- */
 const R=6371e3,rad=x=>x*Math.PI/180;
@@ -153,7 +153,7 @@ function routeHTML(){
   h+='</ul>';
   if(!d)return h+'<p class="mut">Type a city, place or charger. You can also tap any charger on the map and choose Directions.</p>';
   if(routeInfo)h+=`<div class="sum"><b>${hm(routeInfo.t)}</b><span>${km(routeInfo.m)}${routeInfo.approx?' in a straight line (road route not available right now)':''}</span></div>`;
-  else h+=`<p class="mut">${!route.o&&!me?'Finding your location…':'Working out the route…'}</p>`;
+  else h+=`<p class="mut">${!route.o&&!me?(geoFail?'Your location is off. Turn on location for this site, or tap Change next to the start to pick one.':'Finding your location…'):'Working out the route…'}</p>`;
   h+=`<div class="row" style="margin:10px 0"><button class="btn pri big" data-act="startnav">➤ Start</button>${routeInfo&&!routeInfo.approx?'<button class="btn" data-act="simnav">Preview drive</button>':''}<button class="btn" data-act="addstopsearch">＋ Add stop</button></div>`;
   const sg=suggestions();
   if(routeInfo)h+=`<div class="sug"><b>Chargers along the way</b><div class="mut">Within 3 km of your road${F.size||C.size?', matching your filters':''}. Tap ＋ to add a stop.</div>`+
@@ -245,10 +245,10 @@ function choosePoint(p){const f=pickFor;endPick();endSearch();
 function locate(then,quiet){
   if(!navigator.geolocation){if(!quiet)toast("Location isn't available on this device");return}
   $('#locate').classList.add('on');
-  navigator.geolocation.getCurrentPosition(pos=>{me=[pos.coords.latitude,pos.coords.longitude];
+  navigator.geolocation.getCurrentPosition(pos=>{geoFail=false;me=[pos.coords.latitude,pos.coords.longitude];
     if(!meMarker)meMarker=htmlMarker('<div class="me"></div>',me);else meMarker.setLngLat(LL(me));
     if(then)then();else map.flyTo({center:LL(me),zoom:14,padding:pad(),duration:700})
-  },()=>{$('#locate').classList.remove('on');toast("Couldn't get your location. Allow location access for this site, or tap Change to pick a start.")},{enableHighAccuracy:true,timeout:10000,maximumAge:30000});
+  },()=>{geoFail=true;$('#locate').classList.remove('on');if(view.v==='route')render();toast("Couldn't get your location. Allow location access for this site, or tap Change to pick a start.")},{enableHighAccuracy:true,timeout:10000,maximumAge:30000});
 }
 
 /* ---------- actions ---------- */

@@ -25,3 +25,8 @@ Prices change often, so check the operator's app before you go.
 - Philippines outline: Natural Earth
 
 `tools/build.py` rebuilds `stations.json` from the raw data export.
+
+## Deploy
+
+- **GitHub Pages:** https://rhoneltapia08-hub.github.io/ev-charging-ph/
+- **Render (free static site):** [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/rhoneltapia08-hub/ev-charging-ph). It uses `render.yaml`.

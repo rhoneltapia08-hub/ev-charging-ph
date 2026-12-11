@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: charge-ph
+    runtime: static
+    buildCommand: echo "static site, no build"
+    staticPublishPath: .
+    pullRequestPreviewsEnabled: false
+    headers:
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache
+      - path: /stations.json
+        name: Cache-Control
+        value: no-cache
